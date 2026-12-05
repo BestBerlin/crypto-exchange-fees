@@ -13,6 +13,7 @@ async def main(cmd):
             await s.initialize()
             tools = [t.name for t in (await s.list_tools()).tools]
             print("tools:", tools)
+            assert "get_live_l2_execution_cost" in tools, f"missing live L2 tool in {tools}"
             res = await s.call_tool("cheapest", {"market": "spot", "side": "taker", "top": 3})
             print(res.content[0].text[:600])
 

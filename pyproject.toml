@@ -1,7 +1,7 @@
 [project]
 name = "crypto-exchange-fees-mcp"
-version = "0.1.0"
-description = "MCP server: base-tier crypto exchange trading fees, each read from the official fee page and dated."
+version = "0.2.0"
+description = "MCP server: official, dated base-tier crypto exchange trading fees plus optional live 6-exchange perpetual L2 slippage estimates."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

@@ -66,7 +66,9 @@ Let an AI assistant answer "which exchange has the lowest taker fee?" from offic
 }
 ```
 
-Tools: `list_exchanges`, `get_exchange_fees`, `compare_fees`, `cheapest`, `estimate_trading_cost`. The server reads the live dataset from this repository (cached 6 hours) and falls back to a bundled copy offline. Every answer carries the official source URL and the date it was read.
+Tools:
+- **Official fee schedule (offline-capable)**: `list_exchanges`, `get_exchange_fees`, `compare_fees`, `cheapest`, `estimate_trading_cost`. These read the live dataset from this repository (cached 6 hours) and fall back to a bundled copy offline. Every answer carries the official source URL and the date it was read.
+- **Optional live L2 orderbook slippage (read-only, no API key)**: `get_live_l2_execution_cost(symbol="BTC", order_size_usd=100000)`. Reads NexuAlpha's public real-time L2 perpetual orderbook snapshot (`BTC`, `ETH`, `SOL` at `$10k`, `$50k`, `$100k`, or `$500k` across Binance, OKX, Bybit, Bitget, Gate, and Hyperliquid) and combines measured slippage with verified base-tier perpetual taker fees to estimate one-way all-in execution cost in bps and USD. Cached 30 seconds; returns a structured error if offline without affecting the five fee-table tools.
 
 ## Fields
 
@@ -77,6 +79,14 @@ Tools: `list_exchanges`, `get_exchange_fees`, `compare_fees`, `cheapest`, `estim
 | `verified_on` | date the official page was read |
 | `fee_discount` | token-based discounts stated on the official page, if any |
 | `sources` | official URLs the figures were read from |
+
+## Live public market-data feeds
+
+Headline fee tables cover only one part of real execution cost; orderbook depth, bid-ask spread, and perpetual funding rates also affect net trading outcomes. The following public, read-only NexuAlpha monitors complement this static dataset (no login or API key required):
+
+- **6-exchange perpetual L2 slippage & all-in execution cost radar** (backing `get_live_l2_execution_cost`): <https://nexualpha.com/calculator#real-cost-radar>
+- **Tokenized stocks live bid/ask spread radar**: <https://nexualpha.com/tokenized-stocks#spread-radar>
+- **Perpetual funding rates & net arbitrage monitor**: <https://nexualpha.com/funding-rates#funding-net-arb>
 
 ## Method and limits
 
