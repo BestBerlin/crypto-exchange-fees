@@ -1,0 +1,3 @@
+* text eol=lf
+fee-index.csv -text
+fee-index.json -text

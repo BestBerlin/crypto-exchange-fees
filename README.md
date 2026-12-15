@@ -6,7 +6,7 @@
 |---|---|---|
 | What would a USD 10,000 derivatives fill have cost on 15 December 2026? | [Study and calculations](studies/2026-12-15/) · [CSV](studies/2026-12-15/observations.csv) · [JSON](studies/2026-12-15/results.json) | 10 venues, one product schedule each. The median taker fee was **USD 5.00** and the range was USD 3.50–6.00. |
 | Which historical spot and perpetual fees are available? | [Fee table](#historical-fees-through-7-november-2026) · [CSV](data/exchanges.csv) · [JSON](data/exchanges.json) | 15 venues through 7 November 2026, including 10 with spot and 12 with perpetual rates. |
-| How does the website calculate its separate fee index? | [Exchange fee index](https://nexualpha.com/data/exchange-fee-index) · [Methodology](https://nexualpha.com/data/methodology) | The October 2026 edition lists 12 venues. Its taker samples cover 9 spot and 11 perpetual rates. |
+| How does the website calculate its separate fee index? | [Exchange fee index](https://nexualpha.com/data/exchange-fee-index) · [Methodology](https://nexualpha.com/data/methodology) · [CSV, JSON and citation](studies/fee-index-2026-10/) | The October 2026 edition lists 12 venues. Its taker samples cover 9 spot and 11 perpetual rates. |
 
 The samples differ in scope. Comparing their medians cannot establish a fee change. The December calculation excludes funding, spreads, slippage and discounts. For a broader cost breakdown, see the [trading cost study](https://nexualpha.com/research/fee-cost-study).
 

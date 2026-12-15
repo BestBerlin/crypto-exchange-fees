@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: >-
+  Cite this file for the 12-venue website index snapshot only. Retain the
+  edition, product review dates, original sources and licence.
+type: dataset
+title: "NexuAlpha Exchange Fee Index, 2026-10 edition, 12 venues"
+authors:
+  - name: "NexuAlpha"
+    website: "https://nexualpha.com"
+version: "2026-10"
+url: "https://nexualpha.com/data/exchange-fee-index"
+license: CC-BY-4.0
+abstract: >-
+  A historical cross-section of base-tier maker and taker fees. Product
+  checks extend through 7 November 2026. Nine spot and eleven perpetual
+  taker rates are verified. Each observation retains its scope and source.
+keywords:
+  - trading fees
+  - market microstructure
+  - missing data
