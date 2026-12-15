@@ -1,13 +1,28 @@
 # Crypto Exchange Fees
 
-Base-tier maker/taker trading fees for major crypto exchanges (CEX, DEX and perp DEX), **each figure read from the exchange's own fee page and dated**. No estimates: a value an official page does not state is left empty.
+[NexuAlpha](https://nexualpha.com/rates) records base-tier maker and taker fees from exchange schedules. Each observation includes its source and the date we checked it. Choose the sample that matches your question.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24125147.svg)](https://doi.org/10.5281/zenodo.24125147)
+| Research question | Source | Coverage |
+|---|---|---|
+| What would a USD 10,000 derivatives fill have cost on 15 December 2026? | [Study and calculations](studies/2026-12-15/) · [CSV](studies/2026-12-15/observations.csv) · [JSON](studies/2026-12-15/results.json) | 10 venues, one product schedule each. The median taker fee was **USD 5.00** and the range was USD 3.50–6.00. |
+| Which historical spot and perpetual fees are available? | [Fee table](#historical-fees-through-7-november-2026) · [CSV](data/exchanges.csv) · [JSON](data/exchanges.json) | 15 venues through 7 November 2026, including 10 with spot and 12 with perpetual rates. |
+| How does the website calculate its separate fee index? | [Exchange fee index](https://nexualpha.com/data/exchange-fee-index) · [Methodology](https://nexualpha.com/data/methodology) | The October 2026 edition lists 12 venues. Its taker samples cover 9 spot and 11 perpetual rates. |
 
-- Machine-readable: [`data/exchanges.json`](data/exchanges.json) · [`data/exchanges.csv`](data/exchanges.csv)
-- Also on [Hugging Face](https://huggingface.co/datasets/BestBerlin/crypto-exchange-fees) and [Kaggle](https://www.kaggle.com/datasets/lilixin898/crypto-exchange-trading-fees-official-dated); citable via DOI [10.5281/zenodo.24125147](https://doi.org/10.5281/zenodo.24125147)
-- Fees are percent of notional at the lowest (regular user) tier, before token discounts (e.g. BNB) and before any VIP tier.
-- Every row links to the official source it was read from.
+The samples differ in scope. Comparing their medians cannot establish a fee change. The December calculation excludes funding, spreads, slippage and discounts. For a broader cost breakdown, see the [trading cost study](https://nexualpha.com/research/fee-cost-study).
+
+## Which source should I cite?
+
+[中文引用说明与计算示例](studies/2026-12-15/README.zh-Hans.md)
+
+- **December observations.** Cite [NexuAlpha, *Derivatives trading fees at ten venues, 15 December 2026*](studies/2026-12-15/). The study includes [BibTeX](studies/2026-12-15/citation.bib), [CFF](studies/2026-12-15/CITATION.cff) and a reproducible calculation. It has no assigned DOI.
+- **Historical fee table.** Cite [NexuAlpha, *Crypto exchange fees for 15 venues, checked through 7 November 2026*](CITATION.cff). The original [CSV](https://raw.githubusercontent.com/BestBerlin/crypto-exchange-fees/36bbaea0593061b7f6c8821f66fb2f672310f31c/data/exchanges.csv) and [JSON](https://raw.githubusercontent.com/BestBerlin/crypto-exchange-fees/36bbaea0593061b7f6c8821f66fb2f672310f31c/data/exchanges.json) are pinned to the archived commit. Credit [NexuAlpha](https://nexualpha.com/rates) under [CC BY 4.0](LICENSE-DATA).
+- **Archived software.** [BestBerlin, v0.1.0, Zenodo, 11 November 2026](https://doi.org/10.5281/zenodo.24125147) includes the historical data. The [v0.2.0 MCP server](https://github.com/BestBerlin/crypto-exchange-fees/tree/v0.2.0) has a separate software version. Its bundled fee table is unchanged.
+
+The historical data is also available on [Hugging Face](https://huggingface.co/datasets/BestBerlin/crypto-exchange-fees) and [Kaggle](https://www.kaggle.com/datasets/lilixin898/crypto-exchange-trading-fees-official-dated).
+
+## Historical fees through 7 November 2026
+
+Values are percentages of traded notional at the base tier, before VIP or token discounts. A dash indicates a missing or inapplicable rate. Exclude it from calculations. The date in each row records when we read the source.
 
 <!-- TABLE:START -->
 _Data as of 2026-11-07._
@@ -31,29 +46,27 @@ _Data as of 2026-11-07._
 | MEXC | CEX | — | — | — | — | unverifiable (2026-11-07) | [official](https://www.mexc.com/fee) |
 <!-- TABLE:END -->
 
-## Why this exists
+## Use the historical data
 
-Fee schedules change quietly. Many comparison pages still quote numbers that the exchanges have since replaced (for example, Kraken Pro moved to cross-platform tiers on 2026-07-09 and its tier-1 spot rate is now 0.40% / 0.80%). This dataset records what each official page says, when it was read, and where.
-
-## Use it
+The following examples load the archived table. Keep the review date and source with each quoted rate.
 
 ```bash
-curl -s https://raw.githubusercontent.com/BestBerlin/crypto-exchange-fees/main/data/exchanges.json
+curl -s https://raw.githubusercontent.com/BestBerlin/crypto-exchange-fees/36bbaea0593061b7f6c8821f66fb2f672310f31c/data/exchanges.json
 ```
 
 ```python
 import json, urllib.request
-url = "https://raw.githubusercontent.com/BestBerlin/crypto-exchange-fees/main/data/exchanges.json"
-data = json.load(urllib.request.urlopen(url))
-cheapest_spot_taker = min(
-    (e for e in data["exchanges"] if e["fees"]["spot"]["taker_pct"] is not None),
-    key=lambda e: e["fees"]["spot"]["taker_pct"])
-print(cheapest_spot_taker["name"])
+url = "https://raw.githubusercontent.com/BestBerlin/crypto-exchange-fees/36bbaea0593061b7f6c8821f66fb2f672310f31c/data/exchanges.json"
+data = json.load(urllib.request.urlopen(url, timeout=15))
+for row in data["exchanges"]:
+    rate = row["fees"]["spot"]["taker_pct"]
+    if rate is not None:
+        print(row["name"], f"{rate}%", row["verified_on"], row["sources"][0])
 ```
 
 ## MCP server (for Claude, ChatGPT, Cursor and other AI agents)
 
-Let an AI assistant answer "which exchange has the lowest taker fee?" from official, dated figures. Requires [uv](https://docs.astral.sh/uv/).
+The fee tools read `data/exchanges.json`. The December study is a separate download. Include the product, fee tier and source date when reporting a result. Requires [uv](https://docs.astral.sh/uv/).
 
 ```json
 {
@@ -67,7 +80,7 @@ Let an AI assistant answer "which exchange has the lowest taker fee?" from offic
 ```
 
 Tools:
-- **Official fee schedule (offline-capable)**: `list_exchanges`, `get_exchange_fees`, `compare_fees`, `cheapest`, `estimate_trading_cost`. These read the live dataset from this repository (cached 6 hours) and fall back to a bundled copy offline. Every answer carries the official source URL and the date it was read.
+- **Official fee schedule (offline-capable)**: `list_exchanges`, `get_exchange_fees`, `compare_fees`, `cheapest`, `estimate_trading_cost`. These read the dated fee table from this repository (cached 6 hours) and fall back to a bundled copy offline. Every answer carries the official source URL and the date it was read.
 - **Optional live L2 orderbook slippage (read-only, no API key)**: `get_live_l2_execution_cost(symbol="BTC", order_size_usd=100000)`. Reads NexuAlpha's public real-time L2 perpetual orderbook snapshot (`BTC`, `ETH`, `SOL` at `$10k`, `$50k`, `$100k`, or `$500k` across Binance, OKX, Bybit, Bitget, Gate, and Hyperliquid) and combines measured slippage with verified base-tier perpetual taker fees to estimate one-way all-in execution cost in bps and USD. Cached 30 seconds; returns a structured error if offline without affecting the five fee-table tools.
 
 ## Fields
@@ -96,4 +109,4 @@ Maintained by [NexuAlpha](https://nexualpha.com/rates), which compares exchange 
 
 ## License
 
-Data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — please credit "NexuAlpha (nexualpha.com/rates)" with a link. Code: MIT.
+The files in `data/` use [CC BY 4.0](LICENSE-DATA). Please credit [NexuAlpha](https://nexualpha.com/rates) and link to the source. Code uses the [MIT license](LICENSE). The December study makes no additional licensing grant for third-party material.

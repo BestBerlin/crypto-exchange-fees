@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: >-
+  Cite this dated sample and the venue sources used. Include the observation
+  date, the ten-venue scope and the single-fill notional with the result.
+type: dataset
+title: "Derivatives trading fees at ten venues, 15 December 2026"
+authors:
+  - name: "NexuAlpha"
+    website: "https://nexualpha.com/rates"
+version: "2026-12-15"
+date-released: "2026-12-15"
+url: "https://github.com/BestBerlin/crypto-exchange-fees/tree/main/studies/2026-12-15"
+keywords:
+  - derivatives
+  - trading fees
+  - maker taker
+  - basis points
+abstract: >-
+  For one hypothetical USD 10,000 fill per venue, the unweighted median
+  base-tier taker fee across ten derivatives schedules was USD 5.00.
+  The range was USD 3.50 to USD 6.00. The sample covers trading fees only.
+  Each observation includes its source, product, tier, unit and UTC timestamp.

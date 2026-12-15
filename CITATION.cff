@@ -1,25 +1,36 @@
 cff-version: 1.2.0
-message: "If you use this dataset, please cite it as below."
-title: "Crypto Exchange Fees: official, dated base-tier maker/taker fees"
+message: >-
+  Use this citation for the historical tables in data/. Credit NexuAlpha and
+  retain the source dates. The December study has its own citation in
+  studies/2026-12-15/. The Zenodo record below archives the earlier software.
 type: dataset
+title: "Crypto exchange fees for 15 venues, checked through 7 November 2026"
 authors:
   - name: "NexuAlpha"
-    website: "https://nexualpha.com"
+    website: "https://nexualpha.com/rates"
+version: "v0.1.0"
+date-released: "2026-11-11"
+commit: "36bbaea0593061b7f6c8821f66fb2f672310f31c"
+url: "https://github.com/BestBerlin/crypto-exchange-fees/tree/36bbaea0593061b7f6c8821f66fb2f672310f31c/data"
 repository-code: "https://github.com/BestBerlin/crypto-exchange-fees"
-url: "https://nexualpha.com/rates"
 license: CC-BY-4.0
-doi: "10.5281/zenodo.24125147"
-version: "0.2.0"
-date-released: "2026-12-05"
 keywords:
   - cryptocurrency
   - exchange fees
   - trading costs
   - maker taker
   - open data
-  - MCP
 abstract: >-
-  Base-tier maker and taker trading fees for 15 crypto exchanges (CEX, DEX and
-  perpetual DEX), each figure read from the exchange's official fee page and
-  recorded with its source URL and the date it was read. Distributed as JSON
-  and CSV, with an MCP server for AI assistants.
+  NexuAlpha recorded public base-tier rates, review dates and sources for
+  15 venues. Ten rows have spot rates and twelve have perpetual rates.
+  Rates are percentages of notional. Missing values are left blank.
+references:
+  - type: software
+    title: "BestBerlin/crypto-exchange-fees: v0.1.0 — base-tier fees for 15 exchanges (as of 2026-11-07)"
+    authors:
+      - name: "BestBerlin"
+    version: "v0.1.0"
+    date-released: "2026-11-11"
+    doi: "10.5281/zenodo.24125147"
+    url: "https://zenodo.org/records/24125147"
+    scope: "Archived software release containing the original data files."
