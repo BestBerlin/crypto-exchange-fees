@@ -1,5 +1,7 @@
 # Crypto Exchange Fees
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bestberlin-crypto-exchange-fees-9dc8af7a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bestberlin-crypto-exchange-fees-9dc8af7a)
+
 [NexuAlpha](https://nexualpha.com/rates) records base-tier maker and taker fees from exchange schedules. Each observation includes its source and the date we checked it. Choose the sample that matches your question.
 
 | Research question | Source | Coverage |
